@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark"><meta name="theme-color" content="#101414">
+  <title>ClipDispatch · Dispatch studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<div class="shell">
+  <aside class="rail">
+    <a href="#compose" class="brand" aria-label="ClipDispatch studio"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><b>ClipDispatch</b></a>
+    <div class="rail-body">
+      <p class="nav-kicker">Workspace</p>
+      <nav aria-label="Workspace"><a class="nav-link" href="#compose" data-page="compose"><i data-icon="sliders"></i> Studio</a><a class="nav-link" href="#activity" data-page="activity"><i data-icon="stack"></i> Activity <small id="nav-count" hidden></small></a><a class="nav-link" href="#channels" data-page="channels"><i data-icon="channels"></i> Channels</a></nav>
+    </div>
+    <div class="rail-footer"><div class="status-line"><span class="dot"></span><span id="server-label">Connecting</span></div><span class="rail-meta">CLIPDISPATCH STUDIO</span></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="topbar"><div class="crumb"><span class="studio-icon"><i data-icon="cube"></i></span><span>Workspace</span><b>/</b><strong id="crumb-current">Studio</strong></div><span class="mode" id="mode-indicator">Connecting</span></header>
+    <div id="connection-alert" class="alert" role="status" hidden></div>
+    <section id="compose" class="page">
+      <div class="intro"><p class="overline"><span></span> PUBLISHING STUDIO</p><h1>New dispatch<span>.</span></h1><p>One clip, ready for every channel.</p></div>
+      <div class="compose-grid">
+        <section class="panel media-panel" aria-labelledby="media-heading">
+          <div class="panel-head"><div><span class="step">01 / SOURCE</span><h2 id="media-heading">Video source</h2></div><button class="icon-btn" type="button" id="library-button" aria-label="Open clip library" title="Clip library"><i data-icon="folder"></i></button></div>
+          <div class="drop" id="drop">
+            <div class="art" id="empty-art"><img src="/assets/relay.svg" alt="" aria-hidden="true"><span class="art-index">FIG. 01 <span>/</span> SIGNAL PATH</span></div>
+            <div id="preview" class="preview" hidden><video id="video" controls playsinline preload="metadata" aria-label="Your clip preview"></video></div>
+            <div class="drop-copy"><div class="drop-icon" aria-hidden="true"><i data-icon="upload"></i></div><div><h3 id="drop-title">Drop your clip here</h3><p id="drop-hint">Vertical MP4 · 3–90 seconds</p></div><button type="button" class="btn secondary small" id="choose-file">Browse</button></div>
+          </div>
+          <input type="file" id="file" accept="video/mp4,.mp4" hidden>
+          <div class="transfer" id="transfer" hidden><div><span id="transfer-copy">Uploading clip…</span><span id="transfer-percent"></span></div><progress id="upload-progress" max="100" aria-label="Upload progress"></progress></div>
+          <div id="media-info" class="media-info"><i data-icon="frame"></i><span>9:16 frame</span><i class="sep"></i><span>MP4 video</span></div>
+          <div class="details-block"><label for="yt-title">Title <small>Required</small></label><input type="text" id="yt-title" placeholder="Give this clip a title" maxlength="100" autocomplete="off"><label for="caption">Caption <small>All selected channels</small></label><textarea id="caption" rows="3" maxlength="2200" placeholder="Add the story behind your clip…"></textarea><details class="caption-overrides"><summary>Customize captions by channel</summary><p>Leave blank to use the shared caption.</p><div id="overrides"></div></details></div>
+        </section>
+        <section class="panel dispatch-panel" aria-labelledby="dispatch-heading">
+          <div class="panel-head"><div><span class="step">02 / ROUTING</span><h2 id="dispatch-heading">Dispatch settings</h2></div><span class="round-glyph"><i data-icon="route"></i></span></div>
+          <fieldset class="channels-field"><legend>Destinations</legend><div id="channel-choices" class="channel-choices"><p class="muted">Loading channels…</p></div></fieldset>
+          <fieldset class="timing"><legend>When to send</legend><div class="segments"><label><input type="radio" name="timing" id="now" value="now" checked><span><i data-icon="bolt"></i>Post now</span></label><label><input type="radio" name="timing" id="later" value="later"><span><i data-icon="clock"></i>Schedule</span></label></div>
+          <div id="schedule-box" class="subfield" hidden><label for="publish-time">Publish time <small>India · UTC+05:30</small></label><input type="datetime-local" id="publish-time"></div></fieldset>
+          <div id="visibility-box" class="subfield" hidden><label for="visibility">YouTube visibility</label><select id="visibility"><option value="private">Private</option><option value="public">Public</option></select></div>
+          <div class="dispatch-bottom"><p class="dispatch-note" id="dispatch-note">Choose your clip and destinations to continue.</p><button type="button" class="btn primary" id="review" disabled>Review dispatch <i data-icon="arrow"></i></button></div>
+        </section>
+      </div>
+    </section>
+    <section id="activity" class="page" hidden><div class="intro"><p class="overline"><span></span> DISPATCH LOG</p><h1>Activity<span>.</span></h1><p>Follow each delivery, from queue to confirmation.</p></div><div class="panel detail-panel"><div class="panel-head"><div><span class="step">TRANSMISSIONS</span><h2>Delivery history</h2></div><button class="icon-btn" id="refresh" aria-label="Refresh activity"><i data-icon="refresh"></i></button></div><div id="job-list" class="rows"></div></div></section>
+    <section id="channels" class="page" hidden><div class="intro"><p class="overline"><span></span> WORKSPACE SETTINGS</p><h1>Channels<span>.</span></h1><p>Check where your clips can be delivered.</p></div><div class="panel detail-panel"><div class="panel-head"><div><span class="step">CONNECTIONS</span><h2>Publishing accounts</h2></div><span class="round-glyph"><i data-icon="channels"></i></span></div><div id="connections" class="rows"></div><p class="setup-note" id="setup-note"></p></div></section>
+    <footer class="foot"><span>ClipDispatch</span><span>Creator workspace</span></footer>
+  </main>
+</div>
+<dialog id="confirm-dialog" aria-labelledby="review-title"><div class="dialog-shell"><button class="icon-btn dialog-close" data-close="confirm-dialog" aria-label="Close review"><i data-icon="close"></i></button><p class="overline"><span></span> FINAL CHECK</p><h2 id="review-title">Review dispatch</h2><p id="review-description" class="dialog-desc"></p><dl class="summary" id="review-list"></dl><p id="review-caution" class="setup-note"></p><div class="dialog-actions"><button class="btn secondary" data-close="confirm-dialog">Back</button><button class="btn primary" id="confirm-send">Confirm</button></div></div></dialog>
+<dialog id="library-dialog" aria-labelledby="library-title"><div class="dialog-shell"><button class="icon-btn dialog-close" data-close="library-dialog" aria-label="Close library"><i data-icon="close"></i></button><p class="overline"><span></span> WORKSPACE</p><h2 id="library-title">Clip library</h2><p class="dialog-desc">Reuse a source without uploading it again.</p><div class="rows" id="library-list"></div></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>
