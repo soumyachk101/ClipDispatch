@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" fill="none" role="img" aria-labelledby="t">
+<title id="t">Three illuminated film gates passing a single frame forward</title>
+<defs>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="0.75" fill="#82909e" opacity=".34"/></pattern>
+  <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#233644"/><stop offset=".65" stop-color="#1b2a36"/><stop offset="1" stop-color="#283f50"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6e7ef"/><stop offset=".34" stop-color="#61798b"/><stop offset=".68" stop-color="#c3d7dc"/><stop offset="1" stop-color="#3b5768"/></linearGradient>
+  <linearGradient id="inner" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#273b44"/><stop offset="1" stop-color="#7fa4a5"/></linearGradient>
+  <linearGradient id="seal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbf9bd"/><stop offset="1" stop-color="#84b981"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#6a9d9b" stop-opacity=".26"/><stop offset="1" stop-color="#33515a" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="14"/></filter>
+  <g id="gate"><path d="M0 15Q0 0 14 0H138Q154 0 154 16V166Q154 182 139 182H15Q0 182 0 167Z" fill="url(#plane)" stroke="url(#rim)" stroke-width="2"/><rect x="8" y="8" width="138" height="166" rx="10" stroke="#8796a0" opacity=".45"/><rect x="20" y="28" width="114" height="116" rx="5" fill="#12232d" stroke="#748b93"/><path d="M28 21h14m4 0h6m51 132h18" stroke="#b6cacd" stroke-width="1.8"/><circle cx="123" cy="19" r="2" fill="#c3eead"/><path d="M20 161h21m4 0h4m4 0h9m4 0h4m4 0h2" stroke="#bdcbd4" stroke-width="3"/></g>
+</defs>
+<rect width="760" height="360" fill="#172128"/><ellipse cx="400" cy="159" rx="318" ry="173" fill="url(#halo)"/><rect width="760" height="360" fill="url(#grid)"/>
+<g opacity=".36" stroke="#a1acae" stroke-width="1"><path d="M30 47V29h18m664 0h18v18M30 314v18h18m682-18v18h-18"/><path d="M96 253 410 72M126 279 559 28M197 286 589 60M269 307 646 89" stroke-dasharray="3 9"/></g>
+<path d="m248 246 207-131 114 50-198 122Z" fill="#0b131a" opacity=".8" filter="url(#shadow)"/>
+<g transform="translate(428 50) matrix(.82 .29 -.19 .80 0 0)"><use href="#gate"/><rect x="28" y="42" width="97" height="89" rx="2" fill="#364f60"/><path d="M34 46v11m0-11h11m73 78h-11m11 0v-11" stroke="#b1c7d2"/></g>
+<g transform="translate(366 75) matrix(.82 .29 -.19 .80 0 0)"><use href="#gate"/><rect x="28" y="42" width="97" height="89" rx="2" fill="url(#inner)"/><circle cx="76" cy="88" r="24" stroke="#a3c7c2" stroke-dasharray="2 4"/><path d="M76 49v12m0 52v12m-37-37h12m50 0h13" stroke="#dcf2e8"/></g>
+<g transform="translate(304 101) matrix(.82 .29 -.19 .80 0 0)"><use href="#gate"/><rect x="28" y="42" width="97" height="89" rx="3" fill="#789a90"/><path d="m28 106 22-29 14 13 17-30 21 19 23-15v67H28Z" fill="#668778"/><path d="m28 120 27-27 24 12 19-21 27 19v28H28Z" fill="#a9c798"/><path d="M83 120 98 98l16 10 11-9v32H72Z" fill="#dbebb0"/><circle cx="52" cy="65" r="10" fill="url(#seal)"/><path d="M36 57v-7h8m73 65v7h-8" stroke="#f0fde0" stroke-width="1.3"/></g>
+<g stroke="#c7e6bc" opacity=".75"><path d="m217 175 35-20 31 7m-50 47 22-13" stroke-width="1.1"/><circle cx="215" cy="176" r="2.4" fill="#c7e6bc"/><path d="m534 230 25 8 24-13" stroke-dasharray="3 4"/></g>
+</svg>
